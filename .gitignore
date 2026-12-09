@@ -1,25 +1,16 @@
-# Python cache
+# Byte-compiled / cache files
 __pycache__/
-*.pyc
-
-# Datasets
-dataset/
-
-# Model files
-*.h5
-*.pt
-*.onnx
+*.py[cod]
+*$py.class
 
 # Virtual environments
 tomato_env/
+.venv/
 venv/
 env/
-.venv/
 
-# Streamlit
-.streamlit/
+# Local data & logs
+dataset/
 *.log
-
-# OS files
 .DS_Store
 Thumbs.db

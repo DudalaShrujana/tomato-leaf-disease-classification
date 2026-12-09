@@ -1,4 +1,13 @@
 tomato_env/
-docker/
+.venv/
+venv/
 __pycache__/
 *.pyc
+*.pyo
+.git/
+.gitignore
+.gitattributes
+dataset/
+*.log
+.DS_Store
+Thumbs.db

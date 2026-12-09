@@ -1,46 +1,29 @@
-# 🍅 Tomato Plant Disease Detection using Deep Learning
+# Tomato Plant Disease Detection
 
-This project detects diseases in tomato plant leaves using a Convolutional Neural Network (CNN). It uses a Kaggle dataset and provides a user-friendly web interface built with Streamlit. The application can also be deployed using Docker for easy sharing and demonstration.
+An end-to-end deep learning web application built with **TensorFlow/Keras**, **Streamlit**, and **Docker** to classify tomato leaf conditions from uploaded images.
 
----
+## What Makes This Project Solid
 
-## 📌 Features
+- **Cached Inference Pipeline:** Uses `@st.cache_resource` so the Keras model loads once per worker process instead of on every interaction.
+- **Input & Shape Validation:** Verifies uploaded images with Pillow, normalizes inputs (`224x224` RGB scaled to `[0, 1]`), checks that model output dimensions match `CLASS_NAMES`, and flags low-confidence predictions.
+- **Containerized Deployment:** Uses a slim Python image running as a non-root `appuser` with a container `HEALTHCHECK` and `.dockerignore` rules.
 
-- Tomato leaf disease classification (11 classes)
-- CNN model trained using TensorFlow / Keras
-- Upload leaf images and get real-time predictions
-- Streamlit-based interactive GUI
-- Dockerized for consistent deployment
-- Clean GitHub repository structure with screenshots and documentation
+## Project Structure
 
----
-
-## 📂 Project Structure
-
+```text
 tomato-disease-detection/
 |
-
-├── app.py    # Streamlit application
-
+├── app.py                 # Streamlit application
 ├── Dockerfile             # Docker deployment
-
 ├── requirements.txt       # Python dependencies
-
 ├── README.md              # Project documentation
-
 ├── tomato_model.h5        # Trained CNN model
-
 ├── src/                   # Training scripts and preprocessing
-
 │   ├── train.py
-
 │   ├── model.py
-
 │   └── preprocess.py
-
 ├── screenshots/           # Screenshots for README & PPT
-
-
+└── docs/                  # Additional documentation (optional)
 
 ---
 
@@ -110,31 +93,31 @@ Tomato_mosaic_virus, healthy, powdery_mildew
 ### Setup (Without Docker)
 
 ```bash
-git clone https://github.com/DudalaShrujana/tomato-disease-detection.git
+git clone [https://github.com/DudalaShrujana/tomato-disease-detection.git](https://github.com/DudalaShrujana/tomato-disease-detection.git)
 cd tomato-disease-detection
+python -m venv .venv
+.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 streamlit run app.py
 ```
 
-Open browser: `http://localhost:8501`
+*(On macOS/Linux, activate the virtual environment with `source .venv/bin/activate`.)*
 
-### Docker Deployment
+## How to Run with Docker
 
 ```bash
-# Build Docker Image
 docker build -t tomato-disease-app .
-
-# Run Container
-docker run -d -p 8501:8501 tomato-disease-app
+docker run -d --name tomato-disease -p 8501:8501 tomato-disease-app
 ```
 
-Open browser: `http://localhost:8501`
+Open `http://localhost:8501` in your browser.
 
----
+## Honest Engineering Notes & Next Steps
 
-## 📦 Future Scope
+- **Dataset & Generalization:** Field images with lighting shifts, occlusion, or complex backgrounds can behave differently from controlled dataset images; adding transfer learning (such as MobileNetV2) and a held-out test confusion matrix are strong next improvements.
+- **Model Artifact Management:** Large `.h5` weights are best tracked via Git LFS or release artifacts rather than standard Git history.
 
-- Improve accuracy using transfer learning (MobileNetV2, ResNet50)
-- GPU acceleration for faster training
-- Web interface improvements (image gallery, batch prediction)
-- Extend to other crops and plant diseases
+## Author
+
+**Dudala Shrujana**  
+GitHub: [https://github.com/DudalaShrujana](https://github.com/DudalaShrujana)
